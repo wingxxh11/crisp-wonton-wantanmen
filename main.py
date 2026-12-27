@@ -10,6 +10,10 @@ ENTRY = (
 
 
 def validate(text):
+    if "\n" in text or "\r" in text:
+        raise SystemExit("validation failed: entry contains a newline")
+    if text != text.strip():
+        raise SystemExit("validation failed: entry has leading or trailing whitespace")
     stripped = text.strip()
     if not (1 <= len(stripped) <= 200):
         raise SystemExit(f"validation failed: entry is {len(stripped)} chars, must be 1-200")
